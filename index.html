@@ -1,1 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Palmas Net | Internet Rápida em Joinville</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins para um visual moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Paleta de cores personalizada (tons de azul + laranja para destaque) */
+        :root {
+            --primary-blue: #0f3b5f;
+            --secondary-blue: #1e5a7d;
+            --accent-orange: #f28c38;
+            --light-bg: #f1f5f9;
+            --dark-text: #0f172a;
+        }
+
+        /* Navbar personalizada */
+        .navbar {
+            background-color: var(--primary-blue);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 0.8rem 0;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: white !important;
+        }
+        .navbar-brand span {
+            color: var(--accent-orange);
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-orange) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a2e46 0%, #124e6e 100%);
+            color: white;
+            padding: 5rem 0;
+            border-bottom: 5px solid var(--accent-orange);
+        }
+        .hero h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero .btn-orange {
+            background-color: var(--accent-orange);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            transition: 0.3s;
+        }
+        .hero .btn-orange:hover {
+            background-color: #d9711a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Seção de ícones / Serviços */
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+            border-color: rgba(242,140,56,0.3);
+        }
+        .service-icon {
+            font-size: 3.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 1.2rem;
+        }
+        .service-card h4 {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        /* Sessão sobre / diferenciais */
+        .about-section {
+            background-color: var(--light-bg);
+        }
+        .info-box {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .info-box i {
+            font-size: 2rem;
+            color: var(--accent-orange);
+            margin-right: 1rem;
+        }
+
+        /* Tabela de planos */
+        .plan-card {
+            border-radius: 28px;
+            overflow: hidden;
+            transition: 0.25s ease;
+            background: white;
+            border: none;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1);
+        }
+        .plan-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .plan-header h3 {
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+        .price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+        }
+        .plan-features {
+            padding: 1.8rem;
+            list-style: none;
+        }
+        .plan-features li {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+        .plan-features i {
+            color: var(--accent-orange);
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a2a3b;
+            color: #e2e8f0;
+            padding-top: 3rem;
+            padding-bottom: 1.5rem;
+        }
+        footer h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+        footer .contact-info i {
+            width: 32px;
+            color: var(--accent-orange);
+        }
+        .footer-bottom {
+            background-color: #06212e;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            background: var(--accent-orange);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn-wpp {
+            background-color: #25d366;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+        .btn-wpp:hover {
+            background-color: #1da851;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Palmas<span>Net</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#diferenciais">Diferenciais</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+                <a href="https://wa.me/554933443941?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20planos." target="_blank" class="btn btn-wpp ms-lg-3 mt-2 mt-lg-0 text-white"><i class="fab fa-whatsapp me-1"></i> Fale Conosco</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-4 mb-lg-0">
+                    <h1>Internet de Verdade <br> <span style="color: #f28c38;">Fibra Óptica</span> em Joinville</h1>
+                    <p class="lead">Navegue com a melhor conexão, estabilidade e suporte local. A Palmas Net oferece alta velocidade e atendimento próximo de você.</p>
+                    <a href="#planos" class="btn btn-orange mt-2"><i class="fas fa-tachometer-alt me-2"></i> Conheça nossos planos</a>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <i class="fas fa-wifi" style="font-size: 9rem; opacity: 0.2; color: white; position: absolute; right: 20px;"></i>
+                    <img src="https://cdn-icons-png.flaticon.com/512/2962/2962075.png" alt="fibra" class="img-fluid" style="max-width: 240px; filter: brightness(0) invert(1); opacity: 0.9;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVIÇOS / ICONES E FRASES ==================== -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color: var(--primary-blue);">Por que escolher a <span style="color: var(--accent-orange);">Palmas Net</span>?</h2>
+                <p class="text-secondary">Tecnologia e compromisso com a sua satisfação</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                        <h4>Ultra Velocidade</h4>
+                        <p>Planos de até 1 Giga de pura performance para jogos, streaming e home office.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-headset"></i></div>
+                        <h4>Suporte Local</h4>
+                        <p>Atendimento ágil e técnicos especializados na região de Joinville e Grande Floripa.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Estabilidade 24h</h4>
+                        <p>Rede de fibra óptica com baixa latência e zero oscilação.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <h4>Melhor Custo-Benefício</h4>
+                        <p>Preços competitivos com fidelização transparente e condições especiais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIFERENCIAIS + INFORMAÇÕES EMPRESA (CADASTRO, CNPJ E ENDEREÇO) ==================== -->
+    <section id="diferenciais" class="about-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="info-box">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-building"></i>
+                            <h3 class="mb-0 fw-semibold">Sobre a Palmas Net</h3>
+                        </div>
+                        <p><strong>Razão Social:</strong> Qfp Telecomunicacoes LTDA</p>
+                        <p><strong>Nome Fantasia:</strong> Palmas Net</p>
+                        <p><strong>CNPJ:</strong> 29.782.518/0001-06</p>
+                        <p><strong>Situação Cadastral:</strong> Ativa desde <i class="fas fa-calendar-alt"></i> 26/02/2018</p>
+                        <p><strong>Missão:</strong> Levar conectividade de alta qualidade com atendimento humanizado, transformando a experiência digital em Joinville e região.</p>
+                        <hr>
+                        <div class="mt-2">
+                            <i class="fas fa-map-marker-alt me-2" style="color: var(--accent-orange);"></i> 
+                            <strong>Endereço:</strong> Rua Anitapolis, 347 - Bairro Itaum, Joinville - SC<br>
+                            <span class="ms-4 text-secondary">CEP: 89210-680</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="info-box">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-trophy"></i>
+                            <h3 class="mb-0 fw-semibold">Nossos Diferenciais</h3>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--accent-orange);"></i> Fibra óptica até a sua residência (FTTH)</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--accent-orange);"></i> Instalação gratuita e agendamento rápido</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--accent-orange);"></i> Wi-Fi 6 com equipamento de última geração</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--accent-orange);"></i> Atendimento personalizado via WhatsApp e telefone local</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--accent-orange);"></i> Suporte técnico incluso, sem custos ocultos</li>
+                        </ul>
+                        <div class="alert alert-warning bg-white border-0 ps-0 mt-2">
+                            <i class="fas fa-award text-warning me-2"></i> Mais de 6 anos conectando famílias e empresas com excelência!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PLANOS (BOOTSTRAP CARDS) ==================== -->
+    <section id="planos" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color: var(--primary-blue);">Escolha o plano ideal para você</h2>
+                <p class="text-secondary">Internet fibra óptica com velocidades simétricas e suporte 24h</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3>Fibra 300 Mega</h3>
+                        </div>
+                        <div class="plan-features">
+                            <div class="text-center price">R$ 89,90<span style="font-size: 1rem;">/mês</span></div>
+                            <hr>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> 300 Mbps Download / Upload</li>
+                                <li><i class="fas fa-check-circle"></i> Wi-Fi 6 incluso</li>
+                                <li><i class="fas fa-check-circle"></i> Suporte técnico remoto</li>
+                                <li><i class="fas fa-check-circle"></i> Ideal para streaming e home office</li>
+                            </ul>
+                            <a href="https://wa.me/554933443941?text=Olá!%20Quero%20o%20plano%20de%20300%20Mega%20da%20Palmas%20Net" class="btn btn-outline-dark w-100 rounded-pill">Assinar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="plan-card" style="border-top: 4px solid var(--accent-orange);">
+                        <div class="plan-header" style="background: var(--secondary-blue);">
+                            <h3>Fibra 500 Mega <span class="badge bg-warning text-dark ms-2">MAIS VENDIDO</span></h3>
+                        </div>
+                        <div class="plan-features">
+                            <div class="text-center price">R$ 109,90<span style="font-size: 1rem;">/mês</span></div>
+                            <hr>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> 500 Mbps Download / Upload</li>
+                                <li><i class="fas fa-check-circle"></i> Instalação gratuita</li>
+                                <li><i class="fas fa-check-circle"></i> Roteador de última geração</li>
+                                <li><i class="fas fa-check-circle"></i> Suporte prioritário</li>
+                            </ul>
+                            <a href="https://wa.me/554933443941?text=Olá!%20Tenho%20interesse%20no%20plano%20500%20Mega" class="btn btn-warning w-100 rounded-pill" style="background: var(--accent-orange); border: none;">Quero esse!</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3>Fibra 1 Giga</h3>
+                        </div>
+                        <div class="plan-features">
+                            <div class="text-center price">R$ 149,90<span style="font-size: 1rem;">/mês</span></div>
+                            <hr>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> 1000 Mbps (1 Gbps) simétrico</li>
+                                <li><i class="fas fa-check-circle"></i> Wi-Fi Mesh + proteção online</li>
+                                <li><i class="fas fa-check-circle"></i> Suporte VIP 24/7</li>
+                                <li><i class="fas fa-check-circle"></i> Perfeito para gamers e várias telas</li>
+                            </ul>
+                            <a href="https://wa.me/554933443941?text=Quero%20o%20plano%20de%201%20Giga%20da%20Palmas%20Net" class="btn btn-outline-dark w-100 rounded-pill">Garantir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-secondary"><i class="fas fa-info-circle"></i> Consulte condições para empresas e pacotes com TV + Telefone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTATO / INFORMAÇÕES ADICIONAIS E MAPA ==================== -->
+    <section id="contato" class="py-5" style="background: #eef2f7;">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="bg-white p-4 rounded-4 shadow-sm">
+                        <h3 class="fw-bold mb-3"><i class="fas fa-envelope-open-text me-2" style="color: var(--accent-orange);"></i> Fale com a Palmas Net</h3>
+                        <p>Central de atendimento e suporte técnico disponível de segunda a sexta, 8h às 20h, e sábado 8h às 14h.</p>
+                        <ul class="list-unstyled contact-info">
+                            <li class="mb-3"><i class="fas fa-phone-alt me-3"></i> <strong>(49) 3344-3941</strong> (Telefone / WhatsApp)</li>
+                            <li class="mb-3"><i class="fab fa-whatsapp me-3" style="color: #25d366;"></i> <strong>(49) 3344-3941</strong> – Atendimento rápido</li>
+                            <li class="mb-3"><i class="fas fa-map-pin me-3"></i> Rua Anitapolis, 347 - Itaum, Joinville - SC</li>
+                            <li class="mb-3"><i class="fas fa-envelope me-3"></i> contato@palmasnet.com.br (e-mail comercial)</li>
+                        </ul>
+                        <div class="social-icons mt-3">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                        <div class="mt-4 p-3 bg-light rounded-3">
+                            <i class="fas fa-calendar-check me-1"></i> <strong>Data Situação Cadastral:</strong> 26/02/2018<br>
+                            <small class="text-muted">CNPJ: 29.782.518/0001-06 – Qfp Telecomunicacoes LTDA</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="bg-white p-3 rounded-4 shadow-sm h-100">
+                        <h4 class="mb-3"><i class="fas fa-map-marked-alt"></i> Onde Estamos</h4>
+                        <!-- Mapa estático do Google Maps (exibe localização aproximada Rua Anitapolis, Joinville) -->
+                        <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.934938514257!2d-48.84796688528088!3d-26.289279983373516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94deb0a5f78ebdcf%3A0x6e9f9f2b5d5f9f7a!2sR.%20Anitapolis%2C%20347%20-%20Itaum%2C%20Joinville%20-%20SC%2C%2089210-680!5e0!3m2!1spt-BR!2sbr!4v1712543895641!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <p><i class="fas fa-tag"></i> Venha nos visitar ou entre em contato para agendar sua instalação. <strong>Atendimento personalizado!</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Palmas Net</h5>
+                    <p>Conectividade com responsabilidade e tecnologia de ponta. Somos uma empresa joinvilense comprometida com a sua melhor experiência online.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Úteis</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50 text-decoration-none">Início</a></li>
+                        <li><a href="#planos" class="text-white-50 text-decoration-none">Planos e Preços</a></li>
+                        <li><a href="#diferenciais" class="text-white-50 text-decoration-none">Sobre Nós</a></li>
+                        <li><a href="#contato" class="text-white-50 text-decoration-none">Central de Atendimento</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato Rápido</h5>
+                    <p><i class="fas fa-phone-alt me-2"></i> (49) 3344-3941<br>
+                    <i class="fab fa-whatsapp me-2"></i> (49) 3344-3941<br>
+                    <i class="fas fa-envelope me-2"></i> suporte@palmasnet.com.br</p>
+                    <p><small>CNPJ: 29.782.518/0001-06</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="mb-0">&copy; 2025 Palmas Net - Qfp Telecomunicacoes LTDA | Todos os direitos reservados. Desenvolvido para levar internet de qualidade em Joinville e região.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Pequeno script para scroll suave e highlight do menu -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        // Adiciona classe ativa no nav de acordo com scroll
+        window.addEventListener('scroll', function() {
+            let sections = document.querySelectorAll('section');
+            let navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if(pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
